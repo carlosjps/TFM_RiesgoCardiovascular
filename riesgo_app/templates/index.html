@@ -1,0 +1,377 @@
+{% extends "base.html" %}
+{% block title %}Predicción Enfermedad Cardiaca{% endblock %}
+
+{% block content %}
+<div class="main-container">
+    <h1><i class="fas fa-stethoscope me-2"></i>Predicción de Enfermedad Cardiaca</h1>
+    
+    {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+    {% endif %}
+
+    <form id="multi-step-form" action="/predict" method="POST">
+        <!-- PASO 1: Salud -->
+        <div class="step active" id="step-1">
+            <h3><i class="fas fa-heartbeat me-2"></i>Información de Salud</h3>
+            <div class="form-grid">
+                <div>
+                    <label>
+                        ¿Alta presión arterial?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si tu médico te ha diagnosticado hipertensión o si tomas medicación para la presión alta."></i>
+                    </label>
+                    <select name="HighBP" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        ¿Colesterol alto?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si tu médico te ha dicho que tienes colesterol elevado."></i>
+                    </label>
+                    <select name="HighChol" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        ¿Chequeo de colesterol?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si te has hecho un análisis de sangre para medir el colesterol en los últimos 5 años."></i>
+                    </label>
+                    <select name="CholCheck" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        ¿Es fumador?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si has fumado al menos 100 cigarrillos en tu vida (equivalente a 5 paquetes)."></i>
+                    </label>
+                    <select name="Smoker" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        ¿Ha tenido ACV?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si un médico te ha diagnosticado un accidente cerebrovascular (ictus) en el pasado."></i>
+                    </label>
+                    <select name="Stroke" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        Actividad física (30 días)
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si has hecho al menos 30 minutos de actividad física moderada (caminar rápido, subir escaleras, etc.) al menos 1 día en los últimos 30 días."></i>
+                    </label>
+                    <select name="PhysActivity" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+                <div>
+                    <label>
+                        ¿Frutas diarias?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si consumes fruta al menos una vez al día, en promedio."></i>
+                    </label>
+                    <select name="Fruits" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        ¿Verduras diarias?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si consumes verduras al menos una vez al día, en promedio."></i>
+                    </label>
+                    <select name="Veggies" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        Consumo alto alcohol
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si eres hombre y consumes más de 14 bebidas estándar por semana, o mujer y más de 7."></i>
+                    </label>
+                    <select name="HvyAlcoholConsump" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        Acceso servicios salud
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si tienes algún tipo de seguro médico, tarjeta sanitaria o acceso a servicios de salud."></i>
+                    </label>
+                    <select name="AnyHealthcare" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        Sin médico por costos
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si en los últimos 12 meses no has ido al médico por falta de dinero."></i>
+                    </label>
+                    <select name="NoDocbcCost" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        Dificultad caminar
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si tienes dificultad para caminar 100 metros o subir escaleras sin ayuda."></i>
+                    </label>
+                    <select name="DiffWalk" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+            </div>
+            <div class="button-group">
+                <button type="button" class="btn btn-primary" onclick="nextStep(1)">
+                    <i class="fas fa-arrow-right me-2"></i>Siguiente
+                </button>
+            </div>
+        </div>
+
+        <!-- PASO 2: Demografía -->
+        <div class="step" id="step-2">
+            <h3><i class="fas fa-user me-2"></i>Información Demográfica</h3>
+            <div class="form-grid">
+                <div>
+                    <label>
+                        Sexo:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Selecciona 'Masculino' o 'Femenino' según tu sexo asignado al nacer."></i>
+                    </label>
+                    <select name="Sex" required>
+                        <option value="1">Masculino</option>
+                        <option value="0">Femenino</option>
+                    </select>
+
+                    <label>
+                        ¿Diabetes?
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Responde 'Sí' si un médico te ha diagnosticado diabetes (tipo 1, tipo 2 o gestacional)."></i>
+                    </label>
+                    <select name="Diabetes" required>
+                        <option value="1">Sí</option>
+                        <option value="0">No</option>
+                    </select>
+
+                    <label>
+                        BMI:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Índice de masa corporal. Ej: 25.5 significa 25.5 kg/m². Si no lo conoces, puedes dejarlo en blanco o aproximar."></i>
+                    </label>
+                    <input type="number" step="0.1" min="0" max="60" name="BMI" placeholder="Ej: 25.5" required>
+
+                    <label>
+                        Salud Mental (días):
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Número de días en los últimos 30 en los que tu salud mental (estrés, ansiedad, depresión) ha sido mala."></i>
+                    </label>
+                    <input type="number" name="MentHlth" min="0" max="30" required>
+
+                    <label>
+                        Salud Física (días):
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Número de días en los últimos 30 en los que tu salud física (dolor, enfermedad, lesión) ha sido mala."></i>
+                    </label>
+                    <input type="number" name="PhysHlth" min="0" max="30" required>
+
+                    <label>
+                        Edad:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Selecciona el rango de edad en el que te encuentras."></i>
+                    </label>
+                    <select name="Age" required>
+                        <option value="1">18-24</option>
+                        <option value="2">25-29</option>
+                        <option value="3">30-34</option>
+                        <option value="4">35-39</option>
+                        <option value="5">40-44</option>
+                        <option value="6">45-49</option>
+                        <option value="7">50-54</option>
+                        <option value="8">55-59</option>
+                        <option value="9">60-64</option>
+                        <option value="10">65-69</option>
+                        <option value="11">70-74</option>
+                        <option value="12">75-79</option>
+                        <option value="13">80+</option>
+                    </select>
+                </div>
+                <div>
+                    <label>
+                        Educación:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Selecciona el nivel máximo de estudios que has completado."></i>
+                    </label>
+                    <select name="Education" required>
+                        <option value="1">Básica</option>
+                        <option value="2">Media</option>
+                        <option value="3">Técnica</option>
+                        <option value="4">Universitaria</option>
+                        <option value="5">Posgrado</option>
+                    </select>
+
+                    <label>
+                        Ingresos:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Selecciona el rango aproximado de ingresos anuales de tu hogar."></i>
+                    </label>
+                    <select name="Income" required>
+                        <option value="1"><10k</option>
+                        <option value="2">10k-15k</option>
+                        <option value="3">15k-20k</option>
+                        <option value="4">20k-25k</option>
+                        <option value="5">25k-35k</option>
+                        <option value="6">35k-50k</option>
+                        <option value="7">50k-75k</option>
+                        <option value="8">>75k</option>
+                    </select>
+
+                    <label>
+                        Salud General:
+                        <i class="fas fa-info-circle ms-1 text-muted"
+                           title="Evalúa tu salud general en los últimos 30 días: excelente, muy buena, buena, regular o mala."></i>
+                    </label>
+                    <select name="GenHlth" required>
+                        <option value="1">Excelente</option>
+                        <option value="2">Muy buena</option>
+                        <option value="3">Buena</option>
+                        <option value="4">Regular</option>
+                        <option value="5">Mala</option>
+                    </select>
+                </div>
+            </div>
+            <div class="button-group">
+                <button type="button" class="btn btn-secondary" onclick="prevStep(2)">
+                    <i class="fas fa-arrow-left me-2"></i>Volver
+                </button>
+                <button type="submit" class="btn btn-primary" id="predict-btn">
+                    <span class="btn-text"><i class="fas fa-heartbeat me-2"></i>Predecir Riesgo</span>
+                    <span class="loading-spinner d-none">
+                        <span class="spinner"></span> Analizando...
+                    </span>
+                </button>
+            </div>
+        </div>
+    </form>
+
+    <!-- Sección de ayuda general (opcional, ya la tenías) -->
+    <div class="model-explanation mt-4">
+        <button type="button" class="btn btn-outline-info btn-sm mb-2" onclick="toggleExplanation()">
+            <i class="fas fa-info-circle me-1"></i>
+            ¿Cómo funciona el modelo?
+        </button>
+
+        <div id="explanation-content" class="card d-none">
+            <div class="card-body">
+                <h5>Explicación del modelo de predicción</h5>
+                <p>
+                    Este sistema utiliza un modelo de <strong>aprendizaje automático</strong> entrenado con datos de salud de miles de personas para estimar la probabilidad de enfermedad cardíaca.
+                </p>
+                <p>
+                    Se tienen en cuenta factores como edad, sexo, presión arterial, colesterol, hábitos de vida y salud general. El modelo combina estas variables para calcular un <strong>riesgo porcentual</strong> de enfermedad cardíaca.
+                </p>
+                <p class="text-muted small">
+                    <strong>Importante:</strong> Esta predicción es solo una estimación y no sustituye la valoración de un profesional sanitario.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    {% if prediccion %}
+    <div class="result-card">
+        {% if prob_enfermedad < 0.3 %}
+            <div class="alert alert-success">
+                <i class="fas fa-heart fa-2x mb-3 d-block"></i>
+                <h3>¡Excelente! Bajo Riesgo</h3>
+                <p>Probabilidad: <strong>{{ "%.1f"|format(prob_enfermedad * 100) }}%</strong></p>
+            </div>
+        {% elif prob_enfermedad < 0.7 %}
+            <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle fa-2x mb-3 d-block"></i>
+                <h3>Riesgo Moderado</h3>
+                <p>Probabilidad: <strong>{{ "%.1f"|format(prob_enfermedad * 100) }}%</strong></p>
+            </div>
+        {% else %}
+            <div class="alert alert-danger">
+                <i class="fas fa-heart-broken fa-2x mb-3 d-block"></i>
+                <h3>¡ALTO RIESGO!</h3>
+                <p>Probabilidad: <strong>{{ "%.1f"|format(prob_enfermedad * 100) }}%</strong></p>
+            </div>
+        {% endif %}
+        
+        <div class="gauge-container">
+            <div class="gauge">
+                <div class="gauge-background"></div>
+                <div class="gauge-fill" id="gauge-fill"></div>
+                <div class="gauge-cover">
+                    <span id="gauge-value">{{ "%.0f"|format(prob_enfermedad * 100) }}%</span>
+                </div>
+            </div>
+            <p class="gauge-label">Nivel de riesgo cardiovascular</p>
+        </div>
+
+        <script>
+            // Pasamos la probabilidad desde el backend a JS
+            const probRiesgo = {{ prob_enfermedad * 100 }};
+        </script>
+
+        <!-- Top 3 features -->
+        {% if top3_features %}
+        <div class="top-features mt-3">
+            <h4>Factores que más contribuyen al riesgo:</h4>
+            <ul>
+                {% for feat, val in top3_features %}
+                    <li class="feature-item"
+                    onclick="toggleFeatureHelp('{{ feat }}', {{ val }})"
+                    >
+                        {{ feat }}: {{ "%.2f"|format(val) }}
+                        {% if val > 0 %}(aumenta riesgo){% else %}(disminuye riesgo){% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+            
+            <p class="small text-muted">
+    Los valores muestran el impacto de cada factor en tu riesgo estimado.
+    Un valor positivo aumenta el riesgo; un valor negativo lo disminuye.
+    Cuanto más lejos de 0, mayor es su influencia.
+</p>
+
+            
+
+
+        <div id="feature-help-content" class="card d-none">
+            <div class="card-body">
+                <h6 id="help-title"></h6>
+                <p id="help-text"></p>
+            </div>
+        </div>
+    </div>
+    
+    </div>
+        {% endif %}
+        
+        <div class="mt-4 text-center">
+            <a href="/predict" class="btn btn-primary">
+                <i class="fas fa-sync-alt me-2"></i>Volver a calcular
+            </a>
+        </div>
+    
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
