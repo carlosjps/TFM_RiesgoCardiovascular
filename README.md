@@ -1,5 +1,5 @@
 # TFM_RiesgoCardiovascular
-
+```
 TFM_RiesgoCardiovascular/
 ├── data/                      
 │   └── BRFSS_2015_sample.csv  
@@ -14,11 +14,12 @@ TFM_RiesgoCardiovascular/
 │   └── ui.R
 ├── app/                       # Aplicación web Flask
 │   ├── app.py                 # Archivo principal de la app
-│   ├── models/                # Modelos serializados (.pkl)
-│   │   └── logistic_model.pkl
+│   ├── models/                # Modelos serializados 
+│   │   └── logistic_model_final.joblib
 │   ├── templates/             # HTML
 │   │   └── index.html
 │   ├── static/                # CSS, JS, imágenes
 │   └── requirements.txt   # Dependencias específicas de la app
 ├── models/                    # Modelos finales
 └── images/                    # Figuras usadas en el TFM
+```
