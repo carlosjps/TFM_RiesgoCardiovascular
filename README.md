@@ -23,3 +23,9 @@ TFM_RiesgoCardiovascular/
 ├── models/                    # Modelos finales
 └── images/                    # Figuras usadas en el TFM
 ```
+
+# Instrucciones de ejecución:
+- Clonar el repo: git clone https://github.com/carlosjps/TFM_RiesgoCardiovascular.git
+- Instalar dependencias: pip install -r requirements.txt
+- Ejecutar la app: python app/app.py
+- Acceder en: http://127.0.0.1:5001
