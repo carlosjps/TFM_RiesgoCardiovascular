@@ -32,4 +32,5 @@ TFM_RiesgoCardiovascular/
 
 # Despliegue de las aplicaciones 
 
+- *Shiny app* [Dashboard descriptivo](https://carlosjps.shinyapps.io/tfm_brfss_dashboard/)
 - *Render*: [Predicción de riesgo cardiovascular](https://tfm-riesgocardiovascular.onrender.com/) 
