@@ -29,3 +29,7 @@ TFM_RiesgoCardiovascular/
 - Instalar dependencias: pip install -r requirements.txt
 - Ejecutar la app: python app/app.py
 - Acceder en: http://127.0.0.1:5001
+
+# Despliegue de las aplicaciones 
+
+- *Render*: [Predicción de riesgo cardiovascular](https://tfm-riesgocardiovascular.onrender.com/) 
